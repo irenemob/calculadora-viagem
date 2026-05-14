@@ -22,3 +22,34 @@ custos = [valor_total, valor_passagem]
 for valor in custos:
     if valor == 0:
         print('Aviso: Você digitou um custo zero. Isso será assumido como cortesia.')
+# agora, preparando os calculos
+
+#cotação do euro
+
+conversão = valor_hosp * 6.1 
+
+hosp_reais = conversão * dias
+
+#somando custos totais 
+
+tudo = hosp_reais + valor_passagem
+
+
+# verificando viabilidade da viagem
+viavel = tudo <= valor_total and dias > 0
+
+# relatoriozinho (.2f pra nao ficar numeros imensos, .upper pra ficar bonitinho)
+print(f"\n--- RELATÓRIO: VIAGEM PARA {local.upper()} ---")
+print(f"Orçamento disponível: R$ {valor_total:.2f}")
+print(f"Custo total estimado: R$ {tudo:.2f}")
+
+# resposta final 
+if viavel:
+    print("Viável = True. A viagem é possível! Pode arrumar as malas :D !")
+else:
+    print("Viável = False. A viagem não é possível. :(")
+    if tudo > valor_total:
+        prejuízo = tudo - valor_total
+        print(f"Você precisa juntar {prejuízo:.2f} reais para fazer essa viagem.\nNão desanima!! Uma hora você chega lá!")
+
+    
