@@ -43,13 +43,15 @@ print(f"\n--- RELATÓRIO: VIAGEM PARA {local.upper()} ---")
 print(f"Orçamento disponível: R$ {valor_total:.2f}")
 print(f"Custo total estimado: R$ {tudo:.2f}")
 
-# resposta final 
+# resposta final , mostranado a sobra ou quanto falta
 if viavel:
     print("Viável = True. A viagem é possível! Pode arrumar as malas :D !")
+    sobra = valor_total - tudo 
+    print(f'E ainda sobraram R$ {sobra:.2f} para aproveitar!')
 else:
     print("Viável = False. A viagem não é possível. :(")
     if tudo > valor_total:
         prejuízo = tudo - valor_total
-        print(f"Você precisa juntar {prejuízo:.2f} reais para fazer essa viagem.\nNão desanima!! Uma hora você chega lá!")
+        print(f"Você precisa juntar R$ {prejuízo:.2f} para fazer essa viagem.\nNão desanima!! Uma hora você chega lá!")
 
     
